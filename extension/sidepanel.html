@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scrum Summarizer</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Scrum Summarizer</h1>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Settings">&#9881;</button>
+    </header>
+
+    <div id="settingsPanel" class="settings hidden">
+      <label for="backendUrl">Backend URL</label>
+      <div class="settings-row">
+        <input id="backendUrl" type="text" placeholder="http://localhost:3000" />
+        <button id="saveSettings" class="btn btn-small">Save</button>
+      </div>
+      <p class="hint">The transcript is sent here to be summarized by AI.</p>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="capture">Capture</button>
+      <button class="tab" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="history">History</button>
+    </nav>
+
+    <!-- Capture tab -->
+    <section id="tab-capture" class="tab-panel active">
+      <div class="field">
+        <label for="meetingTitle">Meeting title</label>
+        <input id="meetingTitle" type="text" placeholder="e.g. Daily Standup - Jun 8" />
+      </div>
+
+      <div class="controls">
+        <button id="recordBtn" class="btn btn-primary">Start Listening</button>
+        <span id="recordStatus" class="status idle">Idle</span>
+      </div>
+
+      <div class="transcript-wrap">
+        <div class="transcript-head">
+          <span>Live transcript</span>
+          <button id="clearBtn" class="btn btn-text">Clear</button>
+        </div>
+        <div id="transcript" class="transcript" aria-live="polite"></div>
+        <div id="interim" class="interim"></div>
+      </div>
+
+      <button id="summarizeBtn" class="btn btn-accent" disabled>Generate Summary</button>
+      <div id="captureMsg" class="message hidden"></div>
+    </section>
+
+    <!-- Dashboard tab -->
+    <section id="tab-dashboard" class="tab-panel">
+      <div id="dashboardEmpty" class="empty-state">
+        No summary yet. Capture a meeting and generate a summary.
+      </div>
+      <div id="dashboard" class="dashboard hidden">
+        <div class="overview-card">
+          <h2 id="dashTitle">Sprint Overview</h2>
+          <p id="dashOverview"></p>
+          <span id="dashDate" class="muted"></span>
+        </div>
+        <div id="cards" class="cards"></div>
+      </div>
+    </section>
+
+    <!-- History tab -->
+    <section id="tab-history" class="tab-panel">
+      <button id="refreshHistory" class="btn btn-small">Refresh</button>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

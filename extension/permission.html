@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Microphone Access - Scrum Summarizer</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+    <style>
+      body {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 40px 24px;
+      }
+      .perm-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+        text-align: center;
+      }
+      .perm-card h1 {
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+      .perm-card p {
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0 0 20px;
+      }
+      #grantBtn {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+      }
+      #status {
+        margin-top: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="perm-card">
+      <h1>Enable Microphone for Scrum Summarizer</h1>
+      <p>
+        The Chrome side panel cannot show the microphone prompt directly, so we grant it here once.
+        Click the button below and choose <strong>Allow</strong>. After that, the side panel can
+        transcribe your meetings.
+      </p>
+      <button id="grantBtn" class="btn btn-primary">Allow Microphone</button>
+      <div id="status" class="message hidden"></div>
+    </div>
+    <script src="permission.js"></script>
+  </body>
+</html>

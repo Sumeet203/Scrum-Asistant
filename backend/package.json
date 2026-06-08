@@ -1,0 +1,27 @@
+{
+  "name": "scrum-meeting-summarizer-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the Scrum Meeting Summarizer Chrome extension. Turns meeting transcripts into structured sprint summaries via Google Gemini (LangChain).",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "scrum",
+    "summarizer",
+    "gemini",
+    "langchain",
+    "express"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/core": "^1.1.48",
+    "@langchain/google-genai": "^2.1.31",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "zod": "^4.4.3"
+  }
+}

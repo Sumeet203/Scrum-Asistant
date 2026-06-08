@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Scrum Meeting Summarizer",
+  "version": "1.0.0",
+  "description": "Listens to your scrum meeting, transcribes it, and generates a structured sprint summary dashboard.",
+  "permissions": ["sidePanel", "storage", "activeTab", "tabCapture"],
+  "host_permissions": ["http://localhost:3000/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Scrum Summarizer"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
